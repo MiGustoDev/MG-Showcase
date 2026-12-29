@@ -995,7 +995,7 @@ const milestoneMeta = [
     phase: '03',
     color: '#b070ff',
     shortTitle: 'Tótems & Locales',
-    shortSub: 'MG Games y llamadores',
+    shortSub: 'Juegos para tótems, llamadores de pedidos',
     kpi: 'Hardware en local',
   },
   {
@@ -1003,7 +1003,7 @@ const milestoneMeta = [
     phase: '04',
     color: '#3dd6a5',
     shortTitle: 'Industria 4.0',
-    shortSub: 'MES planta y GPS Orbital',
+    shortSub: 'Sistema de manufactura en planta y botonera digital de cada sector de la fábrica',
     kpi: 'Planta en vivo',
   },
   {

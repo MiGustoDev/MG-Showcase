@@ -1011,7 +1011,7 @@ const milestoneMeta = [
     phase: '05',
     color: '#38bdf8',
     shortTitle: 'Calidad & BPM',
-    shortSub: 'Capacitación y AuditApp',
+    shortSub: 'Capacitación digital, auditorías, seguimiento de tiendas propias y relevamientos de tiendas',
     kpi: 'Auditoría real-time',
   },
 ];

@@ -695,6 +695,7 @@ export const images = {
   ],
   tiendaspropias: Array.from({ length: 6 }, (_, i) => `/shots/TiendasPropias/Screenshot_${i + 1}.png`),
   sorteoboca: Array.from({ length: 3 }, (_, i) => `/shots/SorteoBoca/Screenshot_${i + 1}.png`),
+  mapapublicidad: ['/shots/MapaPublicidad/Screenshot_1.jpg'],
 
   // Proyectos preexistentes con ajustes de orden especificados por el usuario:
   // En MG Orbital la foto principal debe ser la segunda (donde aparece la botonera)

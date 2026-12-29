@@ -1131,8 +1131,8 @@ h2 { font-size: clamp(2.2rem, 4.5vw, 4rem); margin: 0 0 .5rem; letter-spacing: -
 
 .vision-clean-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(1rem, 1.6vw, 1.6rem);
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(0.85rem, 1.3vw, 1.35rem);
   width: 100%;
 }
 
@@ -4434,4 +4434,82 @@ h2 { font-size: clamp(2.2rem, 4.5vw, 4rem); margin: 0 0 .5rem; letter-spacing: -
 
 .dropzone-icon {
   font-size: 2.6rem;
+}
+
+
+/* ============================================================
+   Top-Center Role Switch (Desarrollo / Analista)
+   ============================================================ */
+.role-switch-container {
+  position: fixed;
+  top: clamp(14px, 2.2vh, 24px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  pointer-events: auto;
+}
+
+.role-switch-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(18, 14, 16, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.role-switch-btn {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: #a8a8a8;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 7px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+  outline: none;
+}
+
+.role-switch-btn:hover {
+  color: #ffffff;
+}
+
+.role-switch-btn.active {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.role-switch-bubble {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e32626 0%, #ff4d4d 55%, #ff7347 100%);
+  border: 1px solid rgba(255, 140, 140, 0.45);
+  box-shadow: 0 4px 16px rgba(227, 38, 38, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.role-switch-bubble.analyst {
+  background: linear-gradient(135deg, #0284c7 0%, #38bdf8 60%, #3dd6a5 100%);
+  border-color: rgba(125, 211, 252, 0.5);
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.role-switch-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }

@@ -8,21 +8,6 @@ export const categories = {
 
 // Proyectos ordenados cronológicamente de 2025 al 2026 (hasta el día de hoy)
 export const projects = [
-  // 1. Mayo 2025
-  {
-    id: 'site',
-    name: 'Mi Gusto Web',
-    emoji: '🌐',
-    cat: 'web',
-    start: '2025-05-27',
-    end: '2026-09-28',
-    tagline: 'Sitio institucional oficial',
-    desc: 'Sitio oficial de la marca Mi Gusto, diseñado para ofrecer una experiencia atractiva y funcional que refleje la identidad y valores de la marca. Implementación con tecnologías modernas para una navegación intuitiva y contenido dinámico.',
-    stack: ['React', 'GSAP', 'Bootstrap', 'EmailJS', 'Mailchimp'],
-    impact: '+120k visitas mensuales y presencia de marca unificada a nivel país',
-    arch: 'Diseño modular con animaciones fluidas GSAP y CDN ultra-rápido',
-  },
-
   // 2. Agosto 2025
   {
     id: 'autoanswers',

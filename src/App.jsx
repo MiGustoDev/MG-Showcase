@@ -1,7 +1,19 @@
 import { useEffect, useState, useCallback, useMemo, useRef } from 'react';
 import { motion, AnimatePresence, LayoutGroup } from 'motion/react';
 import { sorted, categories, images, companyMilestones, seniorityProgression } from './projects';
-import { AnalystSlideView, createEmptyAnalystSlide, fetchAnalystSlides, loadAnalystSlides, saveAnalystSlides } from './AnalystSection';
+import {
+  AnalystCover,
+  AnalystTimeline,
+  AnalystMilestones,
+  AnalystSlideView,
+  AnalystRoi,
+  AnalystSeniority,
+  AnalystVision,
+  createEmptyAnalystSlide,
+  fetchAnalystSlides,
+  loadAnalystSlides,
+  saveAnalystSlides,
+} from './AnalystSection';
 import './App.css';
 
 const MONTHS = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
@@ -213,21 +225,11 @@ const THANKS_INDEX = VISION_INDEX + 1; // 36
 const TOTAL = THANKS_INDEX + 1; // 37
 const PROJECT_OFFSET = FIRST_2025_INDEX; // 3
 
-// 4 Casos Estrella para el Pitch Ejecutivo (Fase 3):
+// Casos Estrella para el Pitch Ejecutivo (Fase 3):
 export const FLAGSHIP_PROJECTS = [
   {
-    id: 'site',
-    num: '01',
-    name: 'Mi Gusto Web',
-    emoji: '🌐',
-    color: '#ff4d4d',
-    pillar: 'Marca & Presencia Digital',
-    tagline: 'Web institucional oficial',
-    highlight: '+120k Visitas / Mes · Identidad Unificada',
-  },
-  {
     id: 'lolla',
-    num: '02',
+    num: '01',
     name: 'Lollapalooza Order Caller',
     emoji: '📣',
     color: '#3dd6a5',
@@ -237,7 +239,7 @@ export const FLAGSHIP_PROJECTS = [
   },
   {
     id: 'mes',
-    num: '03',
+    num: '02',
     name: 'MES System MG',
     emoji: '🏭',
     color: '#ffb020',
@@ -247,7 +249,7 @@ export const FLAGSHIP_PROJECTS = [
   },
   {
     id: 'audit',
-    num: '04',
+    num: '03',
     name: 'MG AuditApp',
     emoji: '📋',
     color: '#5aa9ff',
@@ -910,6 +912,16 @@ function VisionSlide() {
       title: 'Empresa Paperless',
       sub: 'Digitalización de tareas repetitivas y fin del papel',
       kpi: '0 Papel · 100% Digital',
+    },
+    {
+      id: 'site-2027',
+      num: '05',
+      horizon: '2027',
+      icon: '🌐',
+      color: '#b070ff',
+      title: 'Mi Gusto Web',
+      sub: 'Sitio institucional oficial y red de sucursales',
+      kpi: '+120k Visitas/Mes',
     },
   ];
 
@@ -1823,6 +1835,19 @@ export default function App() {
     saveAnalystSlides(analystSlides);
   }, [analystSlides, analystLoaded]);
 
+  const ANALYST_TASKS_START = 3;
+  const ANALYST_ROI_INDEX = ANALYST_TASKS_START + analystSlides.length;
+  const ANALYST_SENIORITY_INDEX = ANALYST_ROI_INDEX + 1;
+  const ANALYST_VISION_INDEX = ANALYST_SENIORITY_INDEX + 1;
+  const ANALYST_TOTAL = ANALYST_VISION_INDEX + 1;
+
+  const goAnalyst = useCallback((n) => {
+    setAnalystIdx(Math.max(0, Math.min(ANALYST_TOTAL - 1, n)));
+    setAnalystEditing(false);
+    setGrid(false);
+    playSfx('slide');
+  }, [ANALYST_TOTAL]);
+
   const go = useCallback((n) => {
     setAnalystMode(false);
     setAnalystEditing(false);
@@ -1833,7 +1858,7 @@ export default function App() {
 
   const goNext = useCallback(() => {
     if (analystMode) {
-      setAnalystIdx((i) => Math.min(analystSlides.length - 1, i + 1));
+      goAnalyst(analystIdx + 1);
       return;
     }
     if (execMode) {
@@ -1853,7 +1878,7 @@ export default function App() {
 
   const goPrev = useCallback(() => {
     if (analystMode) {
-      setAnalystIdx((i) => Math.max(0, i - 1));
+      goAnalyst(analystIdx - 1);
       return;
     }
     if (execMode) {
@@ -1919,9 +1944,9 @@ export default function App() {
   }, [idx, go, goNext, goPrev]);
 
   const handleUpdateAnalystSlide = (updater) => {
-    const safeIdx = Math.min(analystIdx, analystSlides.length - 1);
+    const taskIdx = Math.max(0, Math.min(analystSlides.length - 1, analystIdx - ANALYST_TASKS_START));
     setAnalystSlides((prev) =>
-      prev.map((s, i) => (i === safeIdx ? (typeof updater === 'function' ? updater(s) : updater) : s))
+      prev.map((s, i) => (i === taskIdx ? (typeof updater === 'function' ? updater(s) : updater) : s))
     );
   };
 
@@ -1929,7 +1954,7 @@ export default function App() {
     const created = createEmptyAnalystSlide();
     setAnalystSlides((prev) => {
       const next = [...prev, created];
-      setAnalystIdx(next.length - 1);
+      setAnalystIdx(ANALYST_TASKS_START + next.length - 1);
       return next;
     });
     setAnalystEditing(true);
@@ -1937,29 +1962,46 @@ export default function App() {
 
   const handleDeleteAnalystSlide = () => {
     if (analystSlides.length <= 1) return;
-    const current = analystSlides[analystIdx];
+    const taskIdx = Math.max(0, Math.min(analystSlides.length - 1, analystIdx - ANALYST_TASKS_START));
+    const current = analystSlides[taskIdx];
     if (!window.confirm(`¿Eliminar la diapositiva "${current?.title}"?`)) return;
-    setAnalystSlides((prev) => prev.filter((_, i) => i !== analystIdx));
-    setAnalystIdx((i) => Math.max(0, i - 1));
+    setAnalystSlides((prev) => prev.filter((_, i) => i !== taskIdx));
+    setAnalystIdx(ANALYST_TASKS_START + Math.max(0, taskIdx - 1));
     setAnalystEditing(false);
   };
 
   let content;
   if (analystMode) {
-    const safeIdx = Math.min(analystIdx, analystSlides.length - 1);
-    const currentAnalystSlide = analystSlides[safeIdx] || analystSlides[0];
-    content = (
-      <AnalystSlideView
-        slide={currentAnalystSlide}
-        index={safeIdx}
-        total={analystSlides.length}
-        isEditing={analystEditing}
-        onToggleEdit={() => setAnalystEditing((v) => !v)}
-        onUpdateSlide={handleUpdateAnalystSlide}
-        onNewSlide={handleNewAnalystSlide}
-        onDeleteSlide={handleDeleteAnalystSlide}
-      />
-    );
+    if (analystIdx === 0) {
+      content = <AnalystCover slidesCount={analystSlides.length} onGo={goAnalyst} />;
+    } else if (analystIdx === 1) {
+      content = <AnalystTimeline slides={analystSlides} onGo={goAnalyst} />;
+    } else if (analystIdx === 2) {
+      content = <AnalystMilestones />;
+    } else if (analystIdx >= ANALYST_TASKS_START && analystIdx < ANALYST_ROI_INDEX) {
+      const taskIdx = Math.min(analystIdx - ANALYST_TASKS_START, analystSlides.length - 1);
+      const currentAnalystSlide = analystSlides[taskIdx] || analystSlides[0];
+      content = (
+        <AnalystSlideView
+          slide={currentAnalystSlide}
+          index={taskIdx}
+          total={analystSlides.length}
+          isEditing={analystEditing}
+          onToggleEdit={() => setAnalystEditing((v) => !v)}
+          onUpdateSlide={handleUpdateAnalystSlide}
+          onNewSlide={handleNewAnalystSlide}
+          onDeleteSlide={handleDeleteAnalystSlide}
+        />
+      );
+    } else if (analystIdx === ANALYST_ROI_INDEX) {
+      content = <AnalystRoi onGoSeniority={() => goAnalyst(ANALYST_SENIORITY_INDEX)} />;
+    } else if (analystIdx === ANALYST_SENIORITY_INDEX) {
+      content = <AnalystSeniority />;
+    } else if (analystIdx === ANALYST_VISION_INDEX) {
+      content = <AnalystVision />;
+    } else {
+      content = <AnalystCover slidesCount={analystSlides.length} onGo={goAnalyst} />;
+    }
   }
   else if (idx === 0) content = <Cover go={go} />;
   else if (idx === 1) content = <Timeline go={go} />;
@@ -1977,6 +2019,53 @@ export default function App() {
   return (
     <main className="deck">
       <div className="bg" />
+
+      {/* Floating Role Switch (Top Center): Desarrollo / Analista */}
+      <div className="role-switch-container">
+        <div className="role-switch-pill" role="tablist" aria-label="Cambiar rubro">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={!analystMode}
+            className={`role-switch-btn ${!analystMode ? 'active' : ''}`}
+            onClick={() => {
+              setAnalystMode(false);
+              setAnalystEditing(false);
+              setGrid(false);
+              playSfx('slide');
+            }}
+          >
+            {!analystMode && (
+              <motion.div
+                layoutId="roleSwitchBubble"
+                className="role-switch-bubble"
+                transition={{ type: 'spring', stiffness: 360, damping: 28, mass: 0.75 }}
+              />
+            )}
+            <span className="role-switch-label"><span>💻</span> Desarrollo</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={analystMode}
+            className={`role-switch-btn ${analystMode ? 'active' : ''}`}
+            onClick={() => {
+              setAnalystMode(true);
+              setGrid(false);
+              playSfx('slide');
+            }}
+          >
+            {analystMode && (
+              <motion.div
+                layoutId="roleSwitchBubble"
+                className="role-switch-bubble analyst"
+                transition={{ type: 'spring', stiffness: 360, damping: 28, mass: 0.75 }}
+              />
+            )}
+            <span className="role-switch-label"><span>🧠</span> Analista</span>
+          </button>
+        </div>
+      </div>
 
       {/* Floating Executive Mode Switch (Top Right) */}
       <div className="exec-mode-switch-container">
@@ -2096,151 +2185,178 @@ export default function App() {
       <LayoutGroup id="dockLavaTracker">
         <nav className="controls">
           <button id="prev" className="btn-nav" onClick={goPrev} aria-label="Anterior">←</button>
-          <button id="timeline" className={idx === 1 ? 'active' : ''} onClick={() => go(1)}>
-            {idx === 1 && (
-              <motion.div
-                layoutId="dockLavaBubble"
-                className="dock-lava-bubble"
-                transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }}
-              />
-            )}
-            <span className="dock-btn-label"><span>📊</span> Timeline</span>
-          </button>
-          <button id="milestones" className={idx === 2 ? 'active' : ''} onClick={() => go(2)}>
-            {idx === 2 && (
-              <motion.div
-                layoutId="dockLavaBubble"
-                className="dock-lava-bubble"
-                transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }}
-              />
-            )}
-            <span className="dock-btn-label"><span>🎯</span> Hitos</span>
-          </button>
-          <AnimatePresence initial={false}>
-            {execMode && (
-              <motion.div
-                key="flagship-dock-group"
-                className="controls-flagship-group"
-                initial={{ opacity: 0, width: 0, scale: 0.9 }}
-                animate={{ opacity: 1, width: 'auto', scale: 1 }}
-                exit={{ opacity: 0, width: 0, scale: 0.9 }}
-                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+          {analystMode ? (
+            <>
+              <button className={analystIdx === 1 ? 'active' : ''} onClick={() => goAnalyst(1)}>
+                {analystIdx === 1 && (
+                  <motion.div layoutId="dockLavaBubble" className="dock-lava-bubble" transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }} />
+                )}
+                <span className="dock-btn-label"><span>📊</span> Timeline</span>
+              </button>
+              <button className={analystIdx === 2 ? 'active' : ''} onClick={() => goAnalyst(2)}>
+                {analystIdx === 2 && (
+                  <motion.div layoutId="dockLavaBubble" className="dock-lava-bubble" transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }} />
+                )}
+                <span className="dock-btn-label"><span>🎯</span> Hitos</span>
+              </button>
+              <button
+                className={analystIdx >= ANALYST_TASKS_START && analystIdx < ANALYST_ROI_INDEX ? 'active' : ''}
+                onClick={() => goAnalyst(ANALYST_TASKS_START)}
               >
-                <button
-                  id="btn-flagships"
-                  className={FLAGSHIP_SLIDES.includes(idx) ? 'active flagship-active' : ''}
-                  onClick={() => {
-                    if (!FLAGSHIP_SLIDES.includes(idx)) {
-                      go(FLAGSHIP_SLIDES[0]);
-                    } else {
-                      const curF = FLAGSHIP_SLIDES.indexOf(idx);
-                      go(FLAGSHIP_SLIDES[(curF + 1) % FLAGSHIP_SLIDES.length]);
-                    }
-                  }}
-                  title="Ver los 4 Casos Estrella de Alto Impacto (Atajo: C)"
-                >
-                  {FLAGSHIP_SLIDES.includes(idx) && (
-                    <motion.div
-                      layoutId="dockLavaBubble"
-                      className="dock-lava-bubble"
-                      transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }}
-                    />
-                  )}
-                  <span className="dock-btn-label"><span>⭐</span> Casos Estrella</span>
-                </button>
-              </motion.div>
-            )}
-          </AnimatePresence>
-          <AnimatePresence initial={false}>
-            {!execMode && (
-              <motion.div
-                key="years-dock-group"
-                className="controls-years-group"
-                initial={{ opacity: 0, width: 0, scale: 0.9 }}
-                animate={{ opacity: 1, width: 'auto', scale: 1 }}
-                exit={{ opacity: 0, width: 0, scale: 0.9 }}
-                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <button
-                  id="btn-2025"
-                  className={idx >= FIRST_2025_INDEX && idx < FIRST_2026_INDEX ? 'active' : ''}
-                  onClick={() => go(FIRST_2025_INDEX)}
-                >
-                  {idx >= FIRST_2025_INDEX && idx < FIRST_2026_INDEX && (
-                    <motion.div
-                      layoutId="dockLavaBubble"
-                      className="dock-lava-bubble"
-                      transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }}
-                    />
-                  )}
-                  <span className="dock-btn-label"><span>📅</span> 2025</span>
-                </button>
-                <button
-                  id="btn-2026"
-                  className={idx >= FIRST_2026_INDEX && idx < ROI_INDEX ? 'active' : ''}
-                  onClick={() => go(FIRST_2026_INDEX)}
-                >
-                  {idx >= FIRST_2026_INDEX && idx < ROI_INDEX && (
-                    <motion.div
-                      layoutId="dockLavaBubble"
-                      className="dock-lava-bubble"
-                      transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }}
-                    />
-                  )}
-                  <span className="dock-btn-label"><span>🚀</span> 2026</span>
-                </button>
-              </motion.div>
-            )}
-          </AnimatePresence>
-          <button id="btn-roi" className={idx === ROI_INDEX ? 'active' : ''} onClick={() => go(ROI_INDEX)}>
-            {idx === ROI_INDEX && (
-              <motion.div
-                layoutId="dockLavaBubble"
-                className="dock-lava-bubble"
-                transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }}
-              />
-            )}
-            <span className="dock-btn-label"><span>💰</span> Retorno & Ahorro</span>
-          </button>
-          <button id="seniority" className={idx === SENIORITY_INDEX ? 'active' : ''} onClick={() => go(SENIORITY_INDEX)}>
-            {idx === SENIORITY_INDEX && (
-              <motion.div
-                layoutId="dockLavaBubble"
-                className="dock-lava-bubble"
-                transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }}
-              />
-            )}
-            <span className="dock-btn-label"><span>⭐</span> Seniority</span>
-          </button>
-          <button id="btn-vision" className={!analystMode && idx === VISION_INDEX ? 'active' : ''} onClick={() => go(VISION_INDEX)}>
-            {!analystMode && idx === VISION_INDEX && (
-              <motion.div
-                layoutId="dockLavaBubble"
-                className="dock-lava-bubble"
-                transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }}
-              />
-            )}
-            <span className="dock-btn-label"><span>🚀</span> Visión 2027</span>
-          </button>
-          <button
-            id="btn-analyst"
-            className={analystMode ? 'active' : ''}
-            onClick={() => {
-              setAnalystMode(true);
-              setGrid(false);
-              playSfx('slide');
-            }}
-            title="Sección Analista de Sistemas (Atajo: A)"
-          >
-            {analystMode && (
-              <motion.div
-                layoutId="dockLavaBubble"
-                className="dock-lava-bubble"
-                transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }}
-              />
-            )}
-            <span className="dock-btn-label"><span>🧠</span> Analista</span>
-          </button>
+                {analystIdx >= ANALYST_TASKS_START && analystIdx < ANALYST_ROI_INDEX && (
+                  <motion.div layoutId="dockLavaBubble" className="dock-lava-bubble" transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }} />
+                )}
+                <span className="dock-btn-label"><span>📋</span> Tareas</span>
+              </button>
+              <button className={analystIdx === ANALYST_ROI_INDEX ? 'active' : ''} onClick={() => goAnalyst(ANALYST_ROI_INDEX)}>
+                {analystIdx === ANALYST_ROI_INDEX && (
+                  <motion.div layoutId="dockLavaBubble" className="dock-lava-bubble" transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }} />
+                )}
+                <span className="dock-btn-label"><span>💰</span> Retorno & Ahorro</span>
+              </button>
+              <button className={analystIdx === ANALYST_SENIORITY_INDEX ? 'active' : ''} onClick={() => goAnalyst(ANALYST_SENIORITY_INDEX)}>
+                {analystIdx === ANALYST_SENIORITY_INDEX && (
+                  <motion.div layoutId="dockLavaBubble" className="dock-lava-bubble" transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }} />
+                )}
+                <span className="dock-btn-label"><span>⭐</span> Seniority</span>
+              </button>
+              <button className={analystIdx === ANALYST_VISION_INDEX ? 'active' : ''} onClick={() => goAnalyst(ANALYST_VISION_INDEX)}>
+                {analystIdx === ANALYST_VISION_INDEX && (
+                  <motion.div layoutId="dockLavaBubble" className="dock-lava-bubble" transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }} />
+                )}
+                <span className="dock-btn-label"><span>🚀</span> Visión 2027</span>
+              </button>
+            </>
+          ) : (
+            <>
+              <button id="timeline" className={idx === 1 ? 'active' : ''} onClick={() => go(1)}>
+                {idx === 1 && (
+                  <motion.div
+                    layoutId="dockLavaBubble"
+                    className="dock-lava-bubble"
+                    transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }}
+                  />
+                )}
+                <span className="dock-btn-label"><span>📊</span> Timeline</span>
+              </button>
+              <button id="milestones" className={idx === 2 ? 'active' : ''} onClick={() => go(2)}>
+                {idx === 2 && (
+                  <motion.div
+                    layoutId="dockLavaBubble"
+                    className="dock-lava-bubble"
+                    transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }}
+                  />
+                )}
+                <span className="dock-btn-label"><span>🎯</span> Hitos</span>
+              </button>
+              <AnimatePresence initial={false}>
+                {execMode && (
+                  <motion.div
+                    key="flagship-dock-group"
+                    className="controls-flagship-group"
+                    initial={{ opacity: 0, width: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, width: 'auto', scale: 1 }}
+                    exit={{ opacity: 0, width: 0, scale: 0.9 }}
+                    transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <button
+                      id="btn-flagships"
+                      className={FLAGSHIP_SLIDES.includes(idx) ? 'active flagship-active' : ''}
+                      onClick={() => {
+                        if (!FLAGSHIP_SLIDES.includes(idx)) {
+                          go(FLAGSHIP_SLIDES[0]);
+                        } else {
+                          const curF = FLAGSHIP_SLIDES.indexOf(idx);
+                          go(FLAGSHIP_SLIDES[(curF + 1) % FLAGSHIP_SLIDES.length]);
+                        }
+                      }}
+                      title="Ver los 4 Casos Estrella de Alto Impacto (Atajo: C)"
+                    >
+                      {FLAGSHIP_SLIDES.includes(idx) && (
+                        <motion.div
+                          layoutId="dockLavaBubble"
+                          className="dock-lava-bubble"
+                          transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }}
+                        />
+                      )}
+                      <span className="dock-btn-label"><span>⭐</span> Casos Estrella</span>
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+              <AnimatePresence initial={false}>
+                {!execMode && (
+                  <motion.div
+                    key="years-dock-group"
+                    className="controls-years-group"
+                    initial={{ opacity: 0, width: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, width: 'auto', scale: 1 }}
+                    exit={{ opacity: 0, width: 0, scale: 0.9 }}
+                    transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <button
+                      id="btn-2025"
+                      className={idx >= FIRST_2025_INDEX && idx < FIRST_2026_INDEX ? 'active' : ''}
+                      onClick={() => go(FIRST_2025_INDEX)}
+                    >
+                      {idx >= FIRST_2025_INDEX && idx < FIRST_2026_INDEX && (
+                        <motion.div
+                          layoutId="dockLavaBubble"
+                          className="dock-lava-bubble"
+                          transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }}
+                        />
+                      )}
+                      <span className="dock-btn-label"><span>📅</span> 2025</span>
+                    </button>
+                    <button
+                      id="btn-2026"
+                      className={idx >= FIRST_2026_INDEX && idx < ROI_INDEX ? 'active' : ''}
+                      onClick={() => go(FIRST_2026_INDEX)}
+                    >
+                      {idx >= FIRST_2026_INDEX && idx < ROI_INDEX && (
+                        <motion.div
+                          layoutId="dockLavaBubble"
+                          className="dock-lava-bubble"
+                          transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }}
+                        />
+                      )}
+                      <span className="dock-btn-label"><span>🚀</span> 2026</span>
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+              <button id="btn-roi" className={idx === ROI_INDEX ? 'active' : ''} onClick={() => go(ROI_INDEX)}>
+                {idx === ROI_INDEX && (
+                  <motion.div
+                    layoutId="dockLavaBubble"
+                    className="dock-lava-bubble"
+                    transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }}
+                  />
+                )}
+                <span className="dock-btn-label"><span>💰</span> Retorno & Ahorro</span>
+              </button>
+              <button id="seniority" className={idx === SENIORITY_INDEX ? 'active' : ''} onClick={() => go(SENIORITY_INDEX)}>
+                {idx === SENIORITY_INDEX && (
+                  <motion.div
+                    layoutId="dockLavaBubble"
+                    className="dock-lava-bubble"
+                    transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }}
+                  />
+                )}
+                <span className="dock-btn-label"><span>⭐</span> Seniority</span>
+              </button>
+              <button id="btn-vision" className={idx === VISION_INDEX ? 'active' : ''} onClick={() => go(VISION_INDEX)}>
+                {idx === VISION_INDEX && (
+                  <motion.div
+                    layoutId="dockLavaBubble"
+                    className="dock-lava-bubble"
+                    transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }}
+                  />
+                )}
+                <span className="dock-btn-label"><span>🚀</span> Visión 2027</span>
+              </button>
+            </>
+          )}
           <span className="counter">
             <strong className="counter-current">
               {analystMode
@@ -2251,7 +2367,7 @@ export default function App() {
             </strong>
             <span className="counter-sep">/</span>
             <span className="counter-total">
-              {analystMode ? analystSlides.length : execMode ? EXEC_SLIDES.length : TOTAL}
+              {analystMode ? ANALYST_TOTAL : execMode ? EXEC_SLIDES.length : TOTAL}
             </span>
           </span>
           <button id="next" className="btn-nav" onClick={goNext} aria-label="Siguiente">→</button>
@@ -2262,7 +2378,7 @@ export default function App() {
         initial={false}
         animate={{
           width: analystMode
-            ? `${((analystIdx + 1) / Math.max(1, analystSlides.length)) * 100}%`
+            ? `${((analystIdx + 1) / Math.max(1, ANALYST_TOTAL)) * 100}%`
             : `${((idx + 1) / TOTAL) * 100}%`,
         }}
         transition={{ duration: 0.35, ease: 'easeOut' }}

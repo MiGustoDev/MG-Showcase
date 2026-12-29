@@ -1,34 +1,38 @@
 [
   {
     "id": "analyst-1",
-    "category": "INFRAESTRUCTURA & SOPORTE",
-    "emoji": "🖥️",
-    "color": "#38bdf8",
+    "desc": "En el estante colgante convivían el switch, el NAS y el router, con los enlaces y el cableado a la vista. Era una solución práctica y funcional: todo quedaba accesible y a mano para conectar o revisar equipos. El switch concentraba los enlaces de la red, el NAS guardaba los datos y el router daba salida a internet, todo en el mismo punto.\n\nLa contra era el desorden: cables sueltos, sin peinado ni sujeción, y cada cambio implicaba mover algo. Servía para salir del paso, pero no estaba pensado para crecer ni para mantenerse ordenado en el tiempo.",
     "year": "2025 – 2026",
     "badge": "Continuidad Operativa 24/7",
-    "title": "Gestión de Sistemas & Infraestructura",
-    "tagline": "Soporte integral en planta, oficinas y sucursales",
-    "desc": "Relevamiento técnico, mantenimiento preventivo, resolución de incidentes críticos y administración de equipamiento, redes y sistemas internos para garantizar la operación continua de Mi Gusto.",
-    "impactLabel": "DISPONIBILIDAD OPERATIVA",
-    "impactMetric": "99.9%",
-    "impactSub": "Resolución ágil de incidentes",
-    "impactText": "Reducción de tiempos muertos en sucursales, planta de producción y eventos masivos.",
-    "images": []
+    "color": "#38bdf8",
+    "emoji": "🖥️",
+    "title": "Armado de Rack",
+    "images": [
+      "https://wiubdxjcjmcmwmvgdzyk.supabase.co/storage/v1/object/public/analyst-shots/1797866646862-WhatsApp_Image_2026-12-21_at_12_09_15.jpeg"
+    ],
+    "tagline": "Mejora e identificación de equipos y acceso.",
+    "category": "INFRAESTRUCTURA & SOPORTE",
+    "impactSub": "Problemas de internet",
+    "impactText": "Estandarización de conectividad y accesos",
+    "impactLabel": "DESORDEN",
+    "impactMetric": "100%"
   },
   {
-    "id": "analyst-2",
-    "category": "PROCESOS & RELEVAMIENTO",
-    "emoji": "📊",
-    "color": "#3dd6a5",
-    "year": "2025 – 2026",
-    "badge": "Análisis Funcional",
-    "title": "Relevamiento & Optimización de Procesos",
-    "tagline": "De necesidades operativas a soluciones concretas",
-    "desc": "Trabajo directo con áreas de Producción, Calidad, Logística y Marketing para relevar cuellos de botella, documentar flujos de trabajo y definir requerimientos funcionales claros.",
-    "impactLabel": "EFICIENCIA INTER-ÁREAS",
-    "impactMetric": "+10 áreas",
-    "impactSub": "Acompañamiento continuo",
-    "impactText": "Estandarización de circuitos operativos y traducción directa de requerimientos a tecnología.",
-    "images": []
+    "id": "analyst-1797867220241",
+    "desc": "El nuevo rack reorganiza todo el equipamiento en un espacio dedicado, con patcheras, bandejas y guías para el cableado. Los enlaces ya no cuelgan: quedan fijos, identificados y peinados, lo que facilita rastrear cada conexión y hacer cambios sin desarmar nada. Las bandejas ordenan los equipos y dejan circular el aire, y las patcheras permiten mover puertos sin tocar el tendido de fondo.\nEl resultado es un armario más limpio, seguro y fácil de mantener, preparado para sumar equipos o ampliar la red sin que el desorden vuelva a aparecer.",
+    "year": "2026",
+    "badge": "Nueva Tarea",
+    "color": "#38bdf8",
+    "emoji": "🧠",
+    "title": "Armado de Rack",
+    "images": [
+      "https://wiubdxjcjmcmwmvgdzyk.supabase.co/storage/v1/object/public/analyst-shots/1797867355519-WhatsApp_Image_2026-12-21_at_12_09_14.jpeg"
+    ],
+    "tagline": "Armado de Rack  Mejora e identificación de equipos y acceso.",
+    "category": "ANALISTA DE SISTEMAS",
+    "impactSub": "Organización de cableado",
+    "impactText": "Mejora visual y operativa. Comenzando con la estandarización de enlaces y equipos.",
+    "impactLabel": "IMPACTO & RESULTADOS",
+    "impactMetric": "+100%"
   }
 ]

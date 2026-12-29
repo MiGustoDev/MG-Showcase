@@ -27,27 +27,43 @@ const DEFAULT_ANALYST_SLIDES = [
     badge: 'Continuidad Operativa 24/7',
     title: 'Gestión de Sistemas & Infraestructura',
     tagline: 'Soporte integral en planta, oficinas y sucursales',
-    desc: 'Relevamiento técnico, mantenimiento preventivo, resolución de incidentes críticos y administración de equipamiento, redes y sistemas internos para garantizar la operación continua de Mi Gusto.',
-    impactLabel: 'DISPONIBILIDAD OPERATIVA',
-    impactMetric: '99.9%',
-    impactSub: 'Resolución ágil de incidentes',
-    impactText: 'Reducción de tiempos muertos en sucursales, planta de producción y eventos masivos.',
+    desc: 'Relevamiento técnico, mantenimiento preventivo, resolución de incidentes críticos y administración de equipamiento, redes y sistemas internos. Hoy el soporte es mucho más ágil: pasamos de responder entre 5 y 15 minutos a dar respuesta en menos de 1 minuto.',
+    impactLabel: 'SOPORTE ÁGIL & RESPUESTA',
+    impactMetric: '< 1 min',
+    impactSub: 'Antes: 5 a 15 minutos',
+    impactText: 'Atención inmediata en sucursales, planta de producción y eventos masivos, bajando el tiempo de respuesta de 5–15 min a menos de 1 minuto.',
     images: [],
   },
   {
     id: 'analyst-2',
-    category: 'PROCESOS & RELEVAMIENTO',
-    emoji: '📊',
-    color: '#3dd6a5',
+    category: 'EQUIPAMIENTO & PLANTA',
+    emoji: '💻',
+    color: '#ffb020',
     year: '2025 – 2026',
-    badge: 'Análisis Funcional',
-    title: 'Relevamiento & Optimización de Procesos',
-    tagline: 'De necesidades operativas a soluciones concretas',
-    desc: 'Trabajo directo con áreas de Producción, Calidad, Logística y Marketing para relevar cuellos de botella, documentar flujos de trabajo y definir requerimientos funcionales claros.',
-    impactLabel: 'EFICIENCIA INTER-ÁREAS',
-    impactMetric: '+10 áreas',
-    impactSub: 'Acompañamiento continuo',
-    impactText: 'Estandarización de circuitos operativos y traducción directa de requerimientos a tecnología.',
+    badge: 'Relevamiento Integral',
+    title: 'Relevamiento y Mejora de Equipos Informáticos en Toda la Planta',
+    tagline: 'Evaluación sector por sector y mejora integral del parque informático',
+    desc: 'Se llevó a cabo un relevamiento general recorriendo sector por sector de toda la planta para evaluar el estado actual y las posibilidades de cambio de equipamiento. A partir de ese diagnóstico, mejoramos las computadoras y optimizamos la operatividad diaria en planta.',
+    impactLabel: 'OPERATIVIDAD EN PLANTA',
+    impactMetric: '100% Planta',
+    impactSub: 'Sector por sector',
+    impactText: 'Mejora concreta en rendimiento de computadoras, recambio planificado y mayor fluidez operativa en cada sector.',
+    images: [],
+  },
+  {
+    id: 'analyst-3',
+    category: 'GESTIÓN INTERNA IT',
+    emoji: '🧩',
+    color: '#b070ff',
+    year: '2026',
+    badge: 'Plataforma Propia',
+    title: 'Sistema Propio del Equipo de Sistemas',
+    tagline: 'Centro operativo unificado para el día a día del área',
+    desc: 'Plataforma desarrollada a medida para el equipo de Sistemas donde se guardan y verifican las guardias, se da seguimiento a las campañas de marketing, se mantiene la lista de precios actualizada, se gestionan objetivos a corto y largo plazo, control de bases de datos, pedidos a compras y tareas internas.',
+    impactLabel: 'CONTROL & TRAZABILIDAD',
+    impactMetric: '100% Centralizado',
+    impactSub: 'Todo en un solo lugar',
+    impactText: 'Orden total del área: guardias auditables, campañas y precios al día, bases de datos controladas y seguimiento de compras.',
     images: [],
   },
 ];
@@ -635,6 +651,362 @@ export function AnalystSlideView({
           </motion.div>
         )}
       </AnimatePresence>
+    </section>
+  );
+}
+
+
+/* ============================================================
+   Analista de Sistemas — Full Parallel Deck Slides (Projector-Ready)
+   ============================================================ */
+
+export function AnalystCover({ slidesCount, onGo }) {
+  return (
+    <section className="slide cover">
+      <motion.div
+        className="cover-content"
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <div className="brand-badge">
+          <span className="brand-dot-pulse">
+            <span className="brand-dot-core" style={{ background: '#38bdf8', boxShadow: '0 0 8px #38bdf8' }} />
+            <span className="brand-dot-ring" style={{ background: 'rgba(56, 189, 248, 0.45)' }} />
+          </span>
+          <span className="brand-badge-company">Mi Gusto</span>
+          <span className="brand-badge-divider">·</span>
+          <span className="brand-badge-label">Analista de Sistemas & Infraestructura</span>
+        </div>
+
+        <h1>
+          Sistemas &amp; <span>Continuidad Operativa.</span>
+        </h1>
+        <p className="lead">
+          Infraestructura, redes, soporte técnico y relevamiento funcional para sostener la operación diaria de planta, oficinas y sucursales.
+        </p>
+
+        <div className="cover-quick-actions">
+          <button className="btn-brand" onClick={() => onGo(3)}>
+            📋 Ver Tareas ({slidesCount})
+          </button>
+          <button className="btn-secondary" onClick={() => onGo(1)}>
+            📊 Timeline
+          </button>
+          <button className="btn-secondary" onClick={() => onGo(2)}>
+            🎯 Hitos
+          </button>
+        </div>
+
+        <div className="stats">
+          <div className="stat" style={{ '--c': '#38bdf8' }}>
+            <div className="stat-top"><strong>24/7</strong><span className="stat-icon">🖥️</span></div>
+            <div className="stat-info">
+              <span className="stat-label">Soporte &amp; Redes</span>
+              <span className="stat-desc">Planta, oficinas y locales</span>
+            </div>
+          </div>
+          <div className="stat" style={{ '--c': '#3dd6a5' }}>
+            <div className="stat-top"><strong>99.9%</strong><span className="stat-icon">🔌</span></div>
+            <div className="stat-info">
+              <span className="stat-label">Infraestructura</span>
+              <span className="stat-desc">Racks, NAS, routers y enlaces</span>
+            </div>
+          </div>
+          <div className="stat" style={{ '--c': '#ffb020' }}>
+            <div className="stat-top"><strong>+10</strong><span className="stat-icon">📊</span></div>
+            <div className="stat-info">
+              <span className="stat-label">Áreas Asistidas</span>
+              <span className="stat-desc">Relevamiento y procesos</span>
+            </div>
+          </div>
+          <div className="stat" style={{ '--c': '#b070ff' }}>
+            <div className="stat-top"><strong>{slidesCount}</strong><span className="stat-icon">📋</span></div>
+            <div className="stat-info">
+              <span className="stat-label">Casos Cargados</span>
+              <span className="stat-desc">Diapositivas editables</span>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+
+      <div className="cover-visual">
+        <div className="cover-logo-wrapper">
+          <img src="/logo.png" alt="Mi Gusto Sistemas" className="cover-logo" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function AnalystTimeline({ slides, onGo }) {
+  const items = [
+    { period: 'Q2 2025', title: 'Diagnóstico & Relevamiento Inicial', sub: 'Mapeo de redes, equipos y puntos críticos', color: '#38bdf8', icon: '🔍' },
+    { period: 'Q3 2025', title: 'Ordenamiento de Infraestructura', sub: 'Armado de rack, NAS, switch y cableado', color: '#3dd6a5', icon: '🖥️' },
+    { period: 'Q4 2025', title: 'Estandarización de Soporte', sub: 'Protocolos de respuesta en sucursales y planta', color: '#ffb020', icon: '🛠️' },
+    { period: 'Q1–Q2 2026', title: 'Escalabilidad & Continuidad', sub: 'Soporte en eventos masivos y nuevas aperturas', color: '#b070ff', icon: '📡' },
+    { period: 'Q3–Q4 2026', title: 'Optimización & Gobierno IT', sub: 'Documentación, backups y prevención de incidentes', color: '#ff4d4d', icon: '🛡️' },
+  ];
+
+  return (
+    <section className="slide milestones-slide milestones-projector">
+      <header className="milestones-header">
+        <h1>Timeline <span>Analista de Sistemas</span></h1>
+      </header>
+
+      <div className="milestones-grid">
+        {items.map((it, idx) => (
+          <motion.article
+            key={idx}
+            className="milestone-card milestone-card-clean"
+            style={{ '--c': it.color }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.08 + idx * 0.07 }}
+          >
+            <div className="milestone-clean-top">
+              <span className="milestone-clean-icon">{it.icon}</span>
+              <span className="milestone-clean-phase">{it.period}</span>
+            </div>
+            <div className="milestone-clean-main">
+              <h3 className="milestone-clean-title">{it.title}</h3>
+              <p className="milestone-clean-sub">{it.sub}</p>
+            </div>
+            <div className="milestone-clean-kpi" style={{ color: it.color }}>
+              Etapa 0{idx + 1}
+            </div>
+          </motion.article>
+        ))}
+      </div>
+
+      <div className="roi-clean-footer">
+        <div className="milestones-takeaway">
+          <strong>{slides.length} casos documentados</strong> · Evolución continua de infraestructura y soporte
+        </div>
+        <button className="btn-brand" onClick={() => onGo(3)}>
+          📋 Ver Tareas →
+        </button>
+      </div>
+    </section>
+  );
+}
+
+export function AnalystMilestones() {
+  const hitos = [
+    { phase: '01 · 2025', icon: '🖥️', color: '#38bdf8', title: 'Armado de Rack', sub: 'Orden de red, NAS y enlaces', kpi: '100% Estandarizado' },
+    { phase: '02 · 2025', icon: '⚡', color: '#3dd6a5', title: 'Soporte Mucho Más Ágil', sub: 'Antes 5–15 min · Hoy < 1 min', kpi: '< 1 min Respuesta' },
+    { phase: '03 · 2026', icon: '💻', color: '#ffb020', title: 'Equipos en Toda la Planta', sub: 'Relevamiento sector por sector y recambio', kpi: 'Planta Optimizada' },
+    { phase: '04 · 2026', icon: '🧩', color: '#b070ff', title: 'Sistema Propio de Sistemas', sub: 'Guardias, campañas, precios, objetivos, DB y compras', kpi: 'Gestión Centralizada' },
+    { phase: '05 · 2026', icon: '📋', color: '#ff4d4d', title: 'Inventario Total de Fábrica', sub: 'Planta y oficinas: relevamiento de cada PC y componentes', kpi: '100% Inventariado' },
+  ];
+
+  return (
+    <section className="slide milestones-slide milestones-projector">
+      <header className="milestones-header">
+        <h1>Hitos Clave <span>Analista de Sistemas</span></h1>
+      </header>
+
+      <div className="milestones-grid">
+        {hitos.map((h, idx) => (
+          <motion.article
+            key={idx}
+            className="milestone-card milestone-card-clean"
+            style={{ '--c': h.color }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.08 + idx * 0.07 }}
+          >
+            <div className="milestone-clean-top">
+              <span className="milestone-clean-icon">{h.icon}</span>
+              <span className="milestone-clean-phase">{h.phase}</span>
+            </div>
+            <div className="milestone-clean-main">
+              <h3 className="milestone-clean-title">{h.title}</h3>
+              <p className="milestone-clean-sub">{h.sub}</p>
+            </div>
+            <div className="milestone-clean-kpi" style={{ color: h.color }}>
+              {h.kpi}
+            </div>
+          </motion.article>
+        ))}
+      </div>
+
+      <div className="milestones-takeaway">
+        <strong>Base operativa sólida</strong> · Infraestructura ordenada · Respuesta inmediata
+      </div>
+    </section>
+  );
+}
+
+export function AnalystRoi({ onGoSeniority }) {
+  const kpis = [
+    { color: '#3dd6a5', icon: '🛡️', metric: '-70%', title: 'Menos Caídas', sub: 'Prevención y orden de red' },
+    { color: '#38bdf8', icon: '⚡', metric: '< 1 min', title: 'Respuesta Inmediata', sub: 'Antes 5–15 min · Hoy < 1 min' },
+    { color: '#ffb020', icon: '💼', metric: '$0', title: 'Sin Abonos Externos', sub: 'Gestión IT 100% in-house' },
+    { color: '#ff4d4d', icon: '📈', metric: '99.9%', title: 'Continuidad', sub: 'Planta y sucursales activas' },
+  ];
+
+  return (
+    <section className="slide roi-slide roi-projector">
+      <header className="roi-header">
+        <h1>Retorno &amp; Ahorro <span>Sistemas</span></h1>
+      </header>
+
+      <div className="roi-clean-grid">
+        {kpis.map((k, idx) => (
+          <motion.article
+            key={idx}
+            className="roi-clean-card"
+            style={{ '--c': k.color }}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.08 + idx * 0.07 }}
+          >
+            <span className="roi-clean-icon">{k.icon}</span>
+            <div className="roi-clean-metric" style={{ color: k.color }}>{k.metric}</div>
+            <h3 className="roi-clean-title">{k.title}</h3>
+            <p className="roi-clean-sub">{k.sub}</p>
+          </motion.article>
+        ))}
+      </div>
+
+      <div className="roi-clean-compare">
+        <div className="roi-compare-col external">
+          <h4>Soporte Tercerizado</h4>
+          <ul>
+            <li><span className="cross-icon">✕</span> Abonos mensuales en USD por visita</li>
+            <li><span className="cross-icon">✕</span> Demoras de 24 a 48 hs ante fallas</li>
+            <li><span className="cross-icon">✕</span> Desconocimiento de la operación interna</li>
+          </ul>
+        </div>
+        <div className="roi-compare-col inhouse">
+          <h4>Analista In-House Mi Gusto</h4>
+          <ul>
+            <li><span className="check-icon">✓</span> Atención inmediata en planta y locales</li>
+            <li><span className="check-icon">✓</span> Mantenimiento preventivo y orden real</li>
+            <li><span className="check-icon">✓</span> Control total de equipos, red y datos</li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="roi-clean-footer">
+        <div className="milestones-takeaway">
+          <strong>Operación sin frenos</strong> · Ahorro en soporte externo · Control total
+        </div>
+        <button className="btn-brand" onClick={onGoSeniority}>
+          ⭐ Ver Seniority →
+        </button>
+      </div>
+    </section>
+  );
+}
+
+export function AnalystSeniority() {
+  const phases = [
+    {
+      phase: 'FASE 01 · 2025',
+      icon: '🛠️',
+      color: '#38bdf8',
+      role: 'Soporte Técnico & Diagnóstico',
+      items: ['Resolución de incidentes diarios', 'Relevamiento de red y equipos', 'Atención directa a usuarios'],
+    },
+    {
+      phase: 'FASE 02 · 2025–2026',
+      icon: '🖥️',
+      color: '#3dd6a5',
+      role: 'Analista de Sistemas & Infraestructura',
+      items: ['Armado y ordenamiento de racks', 'Relevamiento funcional inter-áreas', 'Estandarización de accesos y redes'],
+    },
+    {
+      phase: 'FASE 03 · 2026',
+      icon: '⭐',
+      color: '#b070ff',
+      role: 'Referente de Sistemas & Continuidad',
+      items: ['Autonomía plena en infraestructura', 'Soporte crítico en eventos y aperturas', 'Planificación tecnológica 2027'],
+    },
+  ];
+
+  return (
+    <section className="slide seniority-slide seniority-projector">
+      <div className="seniority-header">
+        <div className="seniority-header-left">
+          <h1>Evolución <span>Analista de Sistemas</span></h1>
+        </div>
+      </div>
+
+      <div className="seniority-clean-grid">
+        {phases.map((p, idx) => (
+          <motion.article
+            key={idx}
+            className="seniority-clean-card"
+            style={{ '--c': p.color }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.08 + idx * 0.08 }}
+          >
+            <div className="milestone-clean-top">
+              <span className="milestone-clean-icon">{p.icon}</span>
+              <span className="milestone-clean-phase">{p.phase}</span>
+            </div>
+            <h3 className="seniority-clean-role">{p.role}</h3>
+            <ul className="seniority-clean-list">
+              {p.items.map((it, i) => (
+                <li key={i}><span style={{ color: p.color }}>✓</span><span>{it}</span></li>
+              ))}
+            </ul>
+          </motion.article>
+        ))}
+      </div>
+
+      <div className="milestones-takeaway">
+        <strong>De soporte reactivo a referente de sistemas</strong> · Autonomía y prevención
+      </div>
+    </section>
+  );
+}
+
+export function AnalystVision() {
+  const pillars = [
+    { num: '01', horizon: 'Q1–Q2 2027', icon: '📡', color: '#38bdf8', title: 'Monitoreo Proactivo', sub: 'Alertas antes de que falle un servicio', kpi: '24/7 Visible' },
+    { num: '02', horizon: 'Q2–Q3 2027', icon: '🔌', color: '#3dd6a5', title: 'Alta Disponibilidad', sub: 'Redundancia de internet y energía', kpi: '0 Cortes' },
+    { num: '03', horizon: 'Q3–Q4 2027', icon: '🛡️', color: '#ffb020', title: 'Seguridad & Backups', sub: 'Respaldos automáticos y accesos seguros', kpi: '100% Protegido' },
+    { num: '04', horizon: '2027 Continuo', icon: '📋', color: '#b070ff', title: 'Estándar de Locales', sub: 'Kit técnico replicable en cada apertura', kpi: 'Escala Rápida' },
+  ];
+
+  return (
+    <section className="slide vision-slide vision-projector">
+      <header className="vision-header">
+        <h1>Visión 2027: <span>Sistemas &amp; Infraestructura</span></h1>
+      </header>
+
+      <div className="vision-clean-grid">
+        {pillars.map((p, idx) => (
+          <motion.article
+            key={p.num}
+            className="milestone-card milestone-card-clean"
+            style={{ '--c': p.color }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.08 + idx * 0.07 }}
+          >
+            <div className="milestone-clean-top">
+              <span className="milestone-clean-icon">{p.icon}</span>
+              <span className="milestone-clean-phase">{p.num} · {p.horizon}</span>
+            </div>
+            <div className="milestone-clean-main">
+              <h3 className="milestone-clean-title">{p.title}</h3>
+              <p className="milestone-clean-sub">{p.sub}</p>
+            </div>
+            <div className="milestone-clean-kpi" style={{ color: p.color }}>
+              {p.kpi}
+            </div>
+          </motion.article>
+        ))}
+      </div>
+
+      <div className="milestones-takeaway">
+        <strong>Infraestructura preparada para crecer</strong> · Cero improvisación · Control total
+      </div>
     </section>
   );
 }

@@ -190,7 +190,7 @@ export const projects = [
   // 7. Marzo 2026
   {
     id: 'lolla',
-    name: 'Llamador de Pedidos Lollapalooza',
+    name: 'Implementación y Participación del Llamador de Pedidos Lollapalooza',
     emoji: '📣',
     cat: 'ops',
     start: '2026-03-12',

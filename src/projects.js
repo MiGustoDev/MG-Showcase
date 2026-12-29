@@ -462,16 +462,16 @@ export const projects = [
   },
   {
     id: 'procesogerencial',
-    name: 'Proceso Gerencial — Central de Rendimientos',
+    name: 'Proceso Gerencial — Control Operativo',
     emoji: '📈',
     cat: 'ops',
     start: '2026-11-17',
     end: '2026-12-07',
-    tagline: 'Central operativa, indicadores y comparativa de períodos',
-    desc: 'Herramienta gerencial de rendimientos para analizar indicadores clave y comparar períodos entre tiendas en la Central Operativa. Permite evaluar evolución comercial, detectar desvíos y tomar decisiones estratégicas respaldadas por datos en tiempo real.',
-    stack: ['React 19', 'Vite', 'Google Apps Script', 'Analytics'],
-    impact: 'Visibilidad gerencial inmediata de rendimientos y comparativas entre períodos sin planillas manuales',
-    arch: 'Interfaz ejecutiva en React 19 conectada a motor de datos corporativo con paneles de comparación',
+    tagline: 'Auditoría Experience & Control Operativo Gerencial',
+    desc: 'Plataforma de Control Operativo Gerencial con auditoría integral en 12 fases (Cliente, Producto, Seguridad, Limpieza, Mantenimiento, KPIs, Administración, RRHH, Bodega, Sin TACC, Bollo y Experience). Evalúa 72 ítems con scoring automático (meta 85 pts), evidencia fotográfica, historial y dashboard ejecutivo.',
+    stack: ['React 19', 'Supabase', 'Tailwind CSS', 'Analytics'],
+    impact: 'Estandarización del control gerencial en 12 fases y 72 ítems con trazabilidad, historial y dashboard',
+    arch: 'Aplicación web de auditoría gerencial con cálculo automático de puntaje, carga de fotos y tablero de seguimiento',
   },
   {
     id: 'sorteoboca',
@@ -704,6 +704,7 @@ export const images = {
   ],
   sorteoboca: Array.from({ length: 3 }, (_, i) => `/shots/SorteoBoca/Screenshot_${i + 1}.png`),
   mapapublicidad: ['/shots/MapaPublicidad/Screenshot_1.jpg'],
+  procesogerencial: ['/shots/ProcesoGerencial/Screenshot_1.png'],
 
   // Proyectos preexistentes con ajustes de orden especificados por el usuario:
   // En MG Orbital la foto principal debe ser la segunda (donde aparece la botonera)

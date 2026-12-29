@@ -1131,8 +1131,8 @@ h2 { font-size: clamp(2.2rem, 4.5vw, 4rem); margin: 0 0 .5rem; letter-spacing: -
 
 .vision-clean-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: clamp(0.85rem, 1.3vw, 1.35rem);
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1rem, 1.6vw, 1.6rem);
   width: 100%;
 }
 

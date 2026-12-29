@@ -221,9 +221,24 @@ const FIRST_2026_INDEX = FIRST_2025_INDEX + sorted.filter((p) => p.start.startsW
 const ROI_INDEX = FIRST_2025_INDEX + sorted.length; // 33
 const SENIORITY_INDEX = ROI_INDEX + 1; // 34
 const VISION_INDEX = SENIORITY_INDEX + 1; // 35 (Visión 2026—2027 & Cierre de Negocio)
-const THANKS_INDEX = VISION_INDEX + 1; // 36
-const TOTAL = THANKS_INDEX + 1; // 37
+const VISION_WEB_INDEX = VISION_INDEX + 1; // 36 (Mi Gusto Web — Visión 2027)
+const THANKS_INDEX = VISION_WEB_INDEX + 1; // 37
+const TOTAL = THANKS_INDEX + 1; // 38
 const PROJECT_OFFSET = FIRST_2025_INDEX; // 3
+
+const VISION_MI_GUSTO_WEB = {
+  id: 'site',
+  name: 'Mi Gusto Web',
+  emoji: '🌐',
+  cat: 'web',
+  start: '2027-01-01',
+  end: '2027-06-30',
+  tagline: 'Sitio institucional oficial',
+  desc: 'Sitio oficial de la marca Mi Gusto, diseñado para ofrecer una experiencia atractiva y funcional que refleje la identidad y valores de la marca. Implementación con tecnologías modernas para una navegación intuitiva y contenido dinámico.',
+  stack: ['React', 'GSAP', 'Bootstrap', 'EmailJS', 'Mailchimp'],
+  impact: '+120k visitas mensuales y presencia de marca unificada a nivel país',
+  arch: 'Diseño modular con animaciones fluidas GSAP y CDN ultra-rápido',
+};
 
 // Casos Estrella para el Pitch Ejecutivo (Fase 3):
 export const FLAGSHIP_PROJECTS = [
@@ -912,16 +927,6 @@ function VisionSlide() {
       title: 'Empresa Paperless',
       sub: 'Digitalización de tareas repetitivas y fin del papel',
       kpi: '0 Papel · 100% Digital',
-    },
-    {
-      id: 'site-2027',
-      num: '05',
-      horizon: '2027',
-      icon: '🌐',
-      color: '#b070ff',
-      title: 'Mi Gusto Web',
-      sub: 'Sitio institucional oficial y red de sucursales',
-      kpi: '+120k Visitas/Mes',
     },
   ];
 
@@ -2013,6 +2018,7 @@ export default function App() {
   else if (idx === ROI_INDEX) content = <RoiSlide go={go} />;
   else if (idx === SENIORITY_INDEX) content = <SenioritySlide go={go} />;
   else if (idx === VISION_INDEX) content = <VisionSlide go={go} />;
+  else if (idx === VISION_WEB_INDEX) content = <ProjectSlide p={VISION_MI_GUSTO_WEB} i={sorted.length} go={go} execMode={execMode} />;
   else if (idx === THANKS_INDEX) content = <ThankYouSlide go={go} />;
   else content = <Cover go={go} />;
 
@@ -2345,8 +2351,8 @@ export default function App() {
                 )}
                 <span className="dock-btn-label"><span>⭐</span> Seniority</span>
               </button>
-              <button id="btn-vision" className={idx === VISION_INDEX ? 'active' : ''} onClick={() => go(VISION_INDEX)}>
-                {idx === VISION_INDEX && (
+              <button id="btn-vision" className={idx === VISION_INDEX || idx === VISION_WEB_INDEX ? 'active' : ''} onClick={() => go(VISION_INDEX)}>
+                {(idx === VISION_INDEX || idx === VISION_WEB_INDEX) && (
                   <motion.div
                     layoutId="dockLavaBubble"
                     className="dock-lava-bubble"

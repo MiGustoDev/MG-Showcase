@@ -979,7 +979,7 @@ const milestoneMeta = [
     phase: '01',
     color: '#ff4d4d',
     shortTitle: 'Ecosistema Digital',
-    shortSub: 'Web oficial e identidad',
+    shortSub: 'Webs oficiales e identidad de marca online',
     kpi: '+120k visitas/mes',
   },
   {

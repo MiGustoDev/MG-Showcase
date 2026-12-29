@@ -987,7 +987,7 @@ const milestoneMeta = [
     phase: '02',
     color: '#ffb020',
     shortTitle: 'Campañas Masivas',
-    shortSub: "Flamin' Hot e IAE",
+    shortSub: "Flamin' Hot, La Sagrada, IAE, Mi Gusto Day, El mundial, Halloween",
     kpi: '+25k usuarios',
   },
   {

@@ -693,7 +693,15 @@ export const images = {
     '/shots/IAE2026/iPhone-13-PRO-migusto.com.ar.png',
     '/shots/IAE2026/iPhone-14-PRO-migusto.com.ar.png',
   ],
-  tiendaspropias: Array.from({ length: 6 }, (_, i) => `/shots/TiendasPropias/Screenshot_${i + 1}.png`),
+  tiendaspropias: [
+    '/shots/TiendasPropias/Screenshot_5.png',
+    '/shots/TiendasPropias/Screenshot_6.png',
+    '/shots/TiendasPropias/Screenshot_7.png',
+    '/shots/TiendasPropias/Screenshot_8.png',
+    '/shots/TiendasPropias/Screenshot_9.png',
+    '/shots/TiendasPropias/Screenshot_10.png',
+    '/shots/TiendasPropias/Screenshot_11.png',
+  ],
   sorteoboca: Array.from({ length: 3 }, (_, i) => `/shots/SorteoBoca/Screenshot_${i + 1}.png`),
   mapapublicidad: ['/shots/MapaPublicidad/Screenshot_1.jpg'],
 

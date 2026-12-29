@@ -17,31 +17,50 @@ const COLOR_PRESETS = [
   { label: 'Violeta', value: '#b070ff' },
 ];
 
-const DEFAULT_ANALYST_SLIDES = [
+export const MILESTONE_TEMPLATES = [
   {
-    id: 'analyst-1',
-    category: 'INFRAESTRUCTURA & SOPORTE',
+    id: 'analyst-rack',
+    match: /rack|nas|cableado|estante/i,
+    category: 'INFRAESTRUCTURA & REDES',
     emoji: '🖥️',
     color: '#38bdf8',
-    year: '2025 – 2026',
-    badge: 'Continuidad Operativa 24/7',
-    title: 'Gestión de Sistemas & Infraestructura',
-    tagline: 'Soporte integral en planta, oficinas y sucursales',
-    desc: 'Relevamiento técnico, mantenimiento preventivo, resolución de incidentes críticos y administración de equipamiento, redes y sistemas internos. Hoy el soporte a locales es mucho más ágil gracias al Bot de Guardia IA (resuelve en 1° nivel y avisa por privado): pasamos de responder entre 5 y 15 minutos a dar respuesta siempre en menos de 1 minuto.',
-    impactLabel: 'SOPORTE ÁGIL + BOT DE GUARDIA IA',
-    impactMetric: '< 1 min',
-    impactSub: 'Antes: 5 a 15 minutos',
-    impactText: 'Atención inmediata 24/7 en sucursales y planta con Bot de Guardia IA, bajando el tiempo de respuesta de 5–15 min a menos de 1 minuto.',
+    year: '2025',
+    badge: '100% Estandarizado',
+    title: 'Armado de Rack',
+    tagline: 'Mejora e identificación de equipos y acceso',
+    desc: 'Ordenamiento integral del equipamiento de red (switch, NAS, router y enlaces), peinado de cableado e identificación de bocas para lograr escalabilidad, fácil mantenimiento y estabilidad de conectividad.',
+    impactLabel: 'ESTABILIDAD DE RED',
+    impactMetric: '100%',
+    impactSub: 'Infraestructura ordenada',
+    impactText: 'Estandarización de conectividad, accesos limpios y base escalable para el crecimiento de la empresa.',
     images: [],
   },
   {
-    id: 'analyst-2',
+    id: 'analyst-soporte',
+    match: /soporte|bot|minuto|guardia/i,
+    category: 'SOPORTE A LOCALES & IA',
+    emoji: '🤖',
+    color: '#3dd6a5',
+    year: '2025 – 2026',
+    badge: 'Bot de Guardia IA · 24/7',
+    title: 'Soporte Ágil + Bot de Guardia IA',
+    tagline: 'De 5–15 minutos a menos de 1 minuto de respuesta',
+    desc: 'Transformamos la atención a sucursales, planta y oficinas incorporando un Bot de Guardia con IA que resuelve consultas en 1° nivel y avisa por privado ante incidentes críticos. Pasamos de tiempos de respuesta de 5 a 15 minutos a responder siempre en menos de 1 minuto.',
+    impactLabel: 'TIEMPO DE RESPUESTA',
+    impactMetric: '< 1 min',
+    impactSub: 'Antes: 5 a 15 minutos',
+    impactText: 'Atención inmediata 24/7 en locales y planta con resolución en 1° nivel y escalamiento automático por privado.',
+    images: [],
+  },
+  {
+    id: 'analyst-equipos',
+    match: /equipo|planta|computadora|recambio/i,
     category: 'EQUIPAMIENTO & PLANTA',
     emoji: '💻',
     color: '#ffb020',
-    year: '2025 – 2026',
+    year: '2026',
     badge: 'Relevamiento Integral',
-    title: 'Relevamiento y Mejora de Equipos Informáticos en Toda la Planta',
+    title: 'Relevamiento y Mejora de Equipos en Toda la Planta',
     tagline: 'Evaluación sector por sector y mejora integral del parque informático',
     desc: 'Se llevó a cabo un relevamiento general recorriendo sector por sector de toda la planta para evaluar el estado actual y las posibilidades de cambio de equipamiento. A partir de ese diagnóstico, mejoramos las computadoras y optimizamos la operatividad diaria en planta.',
     impactLabel: 'OPERATIVIDAD EN PLANTA',
@@ -51,7 +70,8 @@ const DEFAULT_ANALYST_SLIDES = [
     images: [],
   },
   {
-    id: 'analyst-3',
+    id: 'analyst-sistema-propio',
+    match: /sistema propio|campaña|compra|precio|objetivo/i,
     category: 'GESTIÓN INTERNA IT',
     emoji: '🧩',
     color: '#b070ff',
@@ -66,7 +86,26 @@ const DEFAULT_ANALYST_SLIDES = [
     impactText: 'Orden total del área: guardias auditables, campañas y precios al día, bases de datos controladas y seguimiento de compras.',
     images: [],
   },
+  {
+    id: 'analyst-inventario',
+    match: /inventario|componente|fábrica|fabrica/i,
+    category: 'INVENTARIO & CONTROL IT',
+    emoji: '📋',
+    color: '#ff4d4d',
+    year: '2026',
+    badge: 'Planta y Oficinas',
+    title: 'Inventario Total de Fábrica',
+    tagline: 'Relevamiento completo de cada PC y sus componentes',
+    desc: 'Relevamos todos los equipos informáticos de la fábrica, tanto en planta como en oficinas, armando un inventario detallado con todos los componentes de cada PC para tener trazabilidad real, mantenimiento preventivo y mayor seguimiento.',
+    impactLabel: 'SEGUIMIENTO DE ACTIVOS',
+    impactMetric: '100% Inventariado',
+    impactSub: 'Planta + Oficinas',
+    impactText: 'Control exacto de hardware y componentes en toda la fábrica para agilizar recambios, garantías y soporte.',
+    images: [],
+  },
 ];
+
+const DEFAULT_ANALYST_SLIDES = MILESTONE_TEMPLATES.map(({ match, ...slide }) => slide);
 
 export function createEmptyAnalystSlide() {
   return {
@@ -791,20 +830,29 @@ export function AnalystTimeline({ slides, onGo }) {
   );
 }
 
-export function AnalystMilestones({ slides = [], onGo }) {
+export function AnalystMilestones({ slides = [], onGo, onEnsureSlide }) {
   const hitos = [
-    { phase: '01 · 2025', icon: '🖥️', color: '#38bdf8', title: 'Armado de Rack', sub: 'Orden de red, NAS y enlaces', kpi: '100% Estandarizado', match: /rack|red|nas|cable/i },
-    { phase: '02 · 2025–2026', icon: '🤖', color: '#3dd6a5', title: 'Soporte Ágil + Bot IA', sub: 'De 5–15 min a < 1 min · Bot de guardia en 1° nivel y aviso por privado', kpi: '< 1 min · 24/7', match: /soporte|bot|minuto|guardia/i },
-    { phase: '03 · 2026', icon: '💻', color: '#ffb020', title: 'Equipos en Toda la Planta', sub: 'Relevamiento sector por sector y recambio', kpi: 'Planta Optimizada', match: /equipo|planta|computadora|relevamiento/i },
-    { phase: '04 · 2026', icon: '🧩', color: '#b070ff', title: 'Sistema Propio de Sistemas', sub: 'Guardias, campañas, precios, objetivos, DB y compras', kpi: 'Gestión Centralizada', match: /sistema propio|campaña|compra|precio/i },
-    { phase: '05 · 2026', icon: '📋', color: '#ff4d4d', title: 'Inventario Total de Fábrica', sub: 'Planta y oficinas: relevamiento de cada PC y componentes', kpi: '100% Inventariado', match: /inventario|componente|fábrica|fabrica/i },
+    { templateId: 'analyst-rack', phase: '01 · 2025', icon: '🖥️', color: '#38bdf8', title: 'Armado de Rack', sub: 'Orden de red, NAS y enlaces', kpi: '100% Estandarizado' },
+    { templateId: 'analyst-soporte', phase: '02 · 2025–2026', icon: '🤖', color: '#3dd6a5', title: 'Soporte Ágil + Bot IA', sub: 'De 5–15 min a < 1 min · Bot de guardia en 1° nivel y aviso por privado', kpi: '< 1 min · 24/7' },
+    { templateId: 'analyst-equipos', phase: '03 · 2026', icon: '💻', color: '#ffb020', title: 'Equipos en Toda la Planta', sub: 'Relevamiento sector por sector y recambio', kpi: 'Planta Optimizada' },
+    { templateId: 'analyst-sistema-propio', phase: '04 · 2026', icon: '🧩', color: '#b070ff', title: 'Sistema Propio de Sistemas', sub: 'Guardias, campañas, precios, objetivos, DB y compras', kpi: 'Gestión Centralizada' },
+    { templateId: 'analyst-inventario', phase: '05 · 2026', icon: '📋', color: '#ff4d4d', title: 'Inventario Total de Fábrica', sub: 'Planta y oficinas: relevamiento de cada PC y componentes', kpi: '100% Inventariado' },
   ];
 
-  const openMilestoneSlide = (hito, idx) => {
-    if (!onGo) return;
-    const foundIdx = slides.findIndex((s) => hito.match.test(`${s.title || ''} ${s.tagline || ''} ${s.desc || ''}`));
-    const targetTaskIdx = foundIdx !== -1 ? foundIdx : Math.min(idx, Math.max(0, slides.length - 1));
-    onGo(3 + targetTaskIdx);
+  const openMilestoneSlide = (hito) => {
+    const tpl = MILESTONE_TEMPLATES.find((t) => t.id === hito.templateId);
+    if (!tpl) return;
+    const foundIdx = slides.findIndex(
+      (s) => s.id === tpl.id || tpl.match.test(`${s.title || ''} ${s.tagline || ''}`)
+    );
+    if (foundIdx !== -1) {
+      if (onGo) onGo(3 + foundIdx);
+      return;
+    }
+    if (onEnsureSlide) {
+      const { match, ...newSlide } = tpl;
+      onEnsureSlide(newSlide);
+    }
   };
 
   return (

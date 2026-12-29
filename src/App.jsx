@@ -1982,7 +1982,20 @@ export default function App() {
     } else if (analystIdx === 1) {
       content = <AnalystTimeline slides={analystSlides} onGo={goAnalyst} />;
     } else if (analystIdx === 2) {
-      content = <AnalystMilestones slides={analystSlides} onGo={goAnalyst} />;
+      content = (
+        <AnalystMilestones
+          slides={analystSlides}
+          onGo={goAnalyst}
+          onEnsureSlide={(newSlide) => {
+            setAnalystSlides((prev) => {
+              const next = [...prev, newSlide];
+              setAnalystIdx(ANALYST_TASKS_START + next.length - 1);
+              return next;
+            });
+            setAnalystEditing(false);
+          }}
+        />
+      );
     } else if (analystIdx >= ANALYST_TASKS_START && analystIdx < ANALYST_ROI_INDEX) {
       const taskIdx = Math.min(analystIdx - ANALYST_TASKS_START, analystSlides.length - 1);
       const currentAnalystSlide = analystSlides[taskIdx] || analystSlides[0];

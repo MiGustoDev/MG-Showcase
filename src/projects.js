@@ -11,7 +11,7 @@ export const projects = [
   // 2. Agosto 2025
   {
     id: 'autoanswers',
-    name: 'Auto Mail Answers',
+    name: 'Respuestas Automáticas de Correo',
     emoji: '🤖',
     cat: 'tools',
     start: '2025-08-05',
@@ -26,7 +26,7 @@ export const projects = [
   // 3. Septiembre 2025
   {
     id: 'translate',
-    name: 'Real Time Translate',
+    name: 'Traductor en Tiempo Real',
     emoji: '🌐',
     cat: 'tools',
     start: '2025-09-15',
@@ -52,7 +52,7 @@ export const projects = [
   },
   {
     id: 'multimail',
-    name: 'Multi Mail Sender',
+    name: 'Enviador Multi-Correo',
     emoji: '📨',
     cat: 'tools',
     start: '2025-09-24',
@@ -67,7 +67,7 @@ export const projects = [
   // 4. Octubre 2025
   {
     id: 'massivemail',
-    name: 'Massive Mail Sender',
+    name: 'Enviador Masivo de Correos',
     emoji: '📧',
     cat: 'tools',
     start: '2025-10-08',
@@ -108,7 +108,7 @@ export const projects = [
   // 5. Noviembre 2025
   {
     id: 'influencers',
-    name: 'Influencers Form',
+    name: 'Formulario de Influencers',
     emoji: '🤝',
     cat: 'marketing',
     start: '2025-11-14',
@@ -121,7 +121,7 @@ export const projects = [
   },
   {
     id: 'rooms',
-    name: 'Reminders Rooms',
+    name: 'Salas de Recordatorios',
     emoji: '🗂️',
     cat: 'tools',
     start: '2025-11-25',
@@ -136,7 +136,7 @@ export const projects = [
   // 6. Febrero 2026
   {
     id: 'games',
-    name: 'Mi Gusto Games',
+    name: 'Juegos Mi Gusto',
     emoji: '🕹️',
     cat: 'marketing',
     start: '2026-02-18',
@@ -149,7 +149,7 @@ export const projects = [
   },
   {
     id: 'ordercaller',
-    name: 'Order Caller Locales',
+    name: 'Llamador de Pedidos Locales',
     emoji: '🔔',
     cat: 'ops',
     start: '2026-02-18',
@@ -162,7 +162,7 @@ export const projects = [
   },
   {
     id: 'golden',
-    name: 'Golden Tickets',
+    name: 'Tickets Dorados',
     emoji: '🎫',
     cat: 'marketing',
     start: '2026-02-24',
@@ -175,7 +175,7 @@ export const projects = [
   },
   {
     id: 'qr',
-    name: 'QR Generator Pro',
+    name: 'Generador de QR Pro',
     emoji: '🔳',
     cat: 'tools',
     start: '2026-02-26',
@@ -190,7 +190,7 @@ export const projects = [
   // 7. Marzo 2026
   {
     id: 'lolla',
-    name: 'Lollapalooza Order Caller',
+    name: 'Llamador de Pedidos Lollapalooza',
     emoji: '📣',
     cat: 'ops',
     start: '2026-03-12',
@@ -203,7 +203,7 @@ export const projects = [
   },
   {
     id: 'mes',
-    name: 'MES System MG',
+    name: 'Sistema de Manufactura (MES)',
     emoji: '🏭',
     cat: 'ops',
     start: '2026-03-23',
@@ -356,7 +356,7 @@ export const projects = [
   // 12. Octubre 2026
   {
     id: 'audit',
-    name: 'MG AuditApp',
+    name: 'App de Auditorías MG',
     emoji: '📋',
     cat: 'ops',
     start: '2026-10-07',

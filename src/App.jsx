@@ -115,16 +115,16 @@ function AnimatedNumber({ value, duration = 0.95, delay = 0.1, prefix = '', suff
   return <>{prefix}{displayValue}{suffix}</>;
 }
 
-// Rango temporal global del timeline (desde 1 de Mayo 2025 hasta 30 de Noviembre 2026)
+// Rango temporal global del timeline (desde 1 de Mayo 2025 hasta 31 de Diciembre 2026)
 const timelineStart = new Date('2025-05-01T00:00:00').getTime();
-const timelineEnd = new Date('2026-11-30T23:59:59').getTime();
+const timelineEnd = new Date('2026-12-31T23:59:59').getTime();
 const totalTimelineSpan = timelineEnd - timelineStart;
 
 // Timeline helpers
 const toTime = (d, endOfDay) => new Date(d + (endOfDay ? 'T23:59:59' : 'T00:00:00')).getTime();
 const toPct = (t) => ((t - timelineStart) / totalTimelineSpan) * 100;
 
-const axisMonths = Array.from({ length: 19 }, (_, i) => {
+const axisMonths = Array.from({ length: 20 }, (_, i) => {
   const d = new Date(2025, 4 + i, 1);
   return { key: i, label: MONTHS[d.getMonth()], left: toPct(d.getTime()), isJan: d.getMonth() === 0 };
 }).map((m, i, arr) => ({ ...m, width: (arr[i + 1]?.left ?? 100) - m.left }));
@@ -1116,6 +1116,10 @@ export const projectKpis = {
   kpicentral: { value: 95, metric: 'Multi-Canal', label: 'Monitoreo en tiempo real', type: 'bar', sublabel: 'Delivery & Reseñas' },
   halloween: { value: 100, metric: '100%', label: 'Cupos cubiertos', type: 'donut', sublabel: 'Viernes 13' },
   iae2026: { value: 100, metric: 'Offline-First', label: 'Sync en tiempo real', type: 'bar', sublabel: 'Evento IAE 2026' },
+  tiendaspropias: { value: 96, metric: '+39 locales', label: 'Supervisión diaria', type: 'donut', sublabel: 'Kanban & PDF' },
+  procesogerencial: { value: 95, metric: '100%', label: 'Rendimientos en vivo', type: 'bar', sublabel: 'Central Operativa' },
+  sorteoboca: { value: 100, metric: '40 locales', label: 'Sorteo La Bombonera', type: 'donut', sublabel: 'Códigos Únicos' },
+  mapapublicidad: { value: 95, metric: '40 sucursales', label: 'Mapa vía pública', type: 'bar', sublabel: 'Leaflet + Supabase' },
 };
 
 // Mini Gráfico Donut (Torta circular animada con Motion)

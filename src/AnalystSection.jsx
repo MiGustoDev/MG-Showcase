@@ -27,11 +27,11 @@ const DEFAULT_ANALYST_SLIDES = [
     badge: 'Continuidad Operativa 24/7',
     title: 'Gestión de Sistemas & Infraestructura',
     tagline: 'Soporte integral en planta, oficinas y sucursales',
-    desc: 'Relevamiento técnico, mantenimiento preventivo, resolución de incidentes críticos y administración de equipamiento, redes y sistemas internos. Hoy el soporte es mucho más ágil: pasamos de responder entre 5 y 15 minutos a dar respuesta en menos de 1 minuto.',
-    impactLabel: 'SOPORTE ÁGIL & RESPUESTA',
+    desc: 'Relevamiento técnico, mantenimiento preventivo, resolución de incidentes críticos y administración de equipamiento, redes y sistemas internos. Hoy el soporte a locales es mucho más ágil gracias al Bot de Guardia IA (resuelve en 1° nivel y avisa por privado): pasamos de responder entre 5 y 15 minutos a dar respuesta siempre en menos de 1 minuto.',
+    impactLabel: 'SOPORTE ÁGIL + BOT DE GUARDIA IA',
     impactMetric: '< 1 min',
     impactSub: 'Antes: 5 a 15 minutos',
-    impactText: 'Atención inmediata en sucursales, planta de producción y eventos masivos, bajando el tiempo de respuesta de 5–15 min a menos de 1 minuto.',
+    impactText: 'Atención inmediata 24/7 en sucursales y planta con Bot de Guardia IA, bajando el tiempo de respuesta de 5–15 min a menos de 1 minuto.',
     images: [],
   },
   {
@@ -794,7 +794,7 @@ export function AnalystTimeline({ slides, onGo }) {
 export function AnalystMilestones() {
   const hitos = [
     { phase: '01 · 2025', icon: '🖥️', color: '#38bdf8', title: 'Armado de Rack', sub: 'Orden de red, NAS y enlaces', kpi: '100% Estandarizado' },
-    { phase: '02 · 2025', icon: '⚡', color: '#3dd6a5', title: 'Soporte Mucho Más Ágil', sub: 'Antes 5–15 min · Hoy < 1 min', kpi: '< 1 min Respuesta' },
+    { phase: '02 · 2025–2026', icon: '🤖', color: '#3dd6a5', title: 'Soporte Ágil + Bot IA', sub: 'De 5–15 min a < 1 min · Bot de guardia en 1° nivel y aviso por privado', kpi: '< 1 min · 24/7' },
     { phase: '03 · 2026', icon: '💻', color: '#ffb020', title: 'Equipos en Toda la Planta', sub: 'Relevamiento sector por sector y recambio', kpi: 'Planta Optimizada' },
     { phase: '04 · 2026', icon: '🧩', color: '#b070ff', title: 'Sistema Propio de Sistemas', sub: 'Guardias, campañas, precios, objetivos, DB y compras', kpi: 'Gestión Centralizada' },
     { phase: '05 · 2026', icon: '📋', color: '#ff4d4d', title: 'Inventario Total de Fábrica', sub: 'Planta y oficinas: relevamiento de cada PC y componentes', kpi: '100% Inventariado' },
@@ -841,7 +841,7 @@ export function AnalystMilestones() {
 export function AnalystRoi({ onGoSeniority }) {
   const kpis = [
     { color: '#3dd6a5', icon: '🛡️', metric: '-70%', title: 'Menos Caídas', sub: 'Prevención y orden de red' },
-    { color: '#38bdf8', icon: '⚡', metric: '< 1 min', title: 'Respuesta Inmediata', sub: 'Antes 5–15 min · Hoy < 1 min' },
+    { color: '#38bdf8', icon: '🤖', metric: '< 1 min', title: 'Soporte + Bot IA', sub: 'Antes 5–15 min · Resuelve en 1° nivel' },
     { color: '#ffb020', icon: '💼', metric: '$0', title: 'Sin Abonos Externos', sub: 'Gestión IT 100% in-house' },
     { color: '#ff4d4d', icon: '📈', metric: '99.9%', title: 'Continuidad', sub: 'Planta y sucursales activas' },
   ];

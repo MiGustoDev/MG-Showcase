@@ -1879,7 +1879,7 @@ export default function App() {
     } else {
       go(idx + 1);
     }
-  }, [analystMode, analystSlides.length, execMode, idx, go]);
+  }, [analystMode, analystIdx, goAnalyst, execMode, idx, go]);
 
   const goPrev = useCallback(() => {
     if (analystMode) {
@@ -1899,7 +1899,7 @@ export default function App() {
     } else {
       go(idx - 1);
     }
-  }, [analystMode, execMode, idx, go]);
+  }, [analystMode, analystIdx, goAnalyst, execMode, idx, go]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -1982,7 +1982,7 @@ export default function App() {
     } else if (analystIdx === 1) {
       content = <AnalystTimeline slides={analystSlides} onGo={goAnalyst} />;
     } else if (analystIdx === 2) {
-      content = <AnalystMilestones />;
+      content = <AnalystMilestones slides={analystSlides} onGo={goAnalyst} />;
     } else if (analystIdx >= ANALYST_TASKS_START && analystIdx < ANALYST_ROI_INDEX) {
       const taskIdx = Math.min(analystIdx - ANALYST_TASKS_START, analystSlides.length - 1);
       const currentAnalystSlide = analystSlides[taskIdx] || analystSlides[0];

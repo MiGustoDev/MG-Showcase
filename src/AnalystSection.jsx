@@ -791,14 +791,21 @@ export function AnalystTimeline({ slides, onGo }) {
   );
 }
 
-export function AnalystMilestones() {
+export function AnalystMilestones({ slides = [], onGo }) {
   const hitos = [
-    { phase: '01 · 2025', icon: '🖥️', color: '#38bdf8', title: 'Armado de Rack', sub: 'Orden de red, NAS y enlaces', kpi: '100% Estandarizado' },
-    { phase: '02 · 2025–2026', icon: '🤖', color: '#3dd6a5', title: 'Soporte Ágil + Bot IA', sub: 'De 5–15 min a < 1 min · Bot de guardia en 1° nivel y aviso por privado', kpi: '< 1 min · 24/7' },
-    { phase: '03 · 2026', icon: '💻', color: '#ffb020', title: 'Equipos en Toda la Planta', sub: 'Relevamiento sector por sector y recambio', kpi: 'Planta Optimizada' },
-    { phase: '04 · 2026', icon: '🧩', color: '#b070ff', title: 'Sistema Propio de Sistemas', sub: 'Guardias, campañas, precios, objetivos, DB y compras', kpi: 'Gestión Centralizada' },
-    { phase: '05 · 2026', icon: '📋', color: '#ff4d4d', title: 'Inventario Total de Fábrica', sub: 'Planta y oficinas: relevamiento de cada PC y componentes', kpi: '100% Inventariado' },
+    { phase: '01 · 2025', icon: '🖥️', color: '#38bdf8', title: 'Armado de Rack', sub: 'Orden de red, NAS y enlaces', kpi: '100% Estandarizado', match: /rack|red|nas|cable/i },
+    { phase: '02 · 2025–2026', icon: '🤖', color: '#3dd6a5', title: 'Soporte Ágil + Bot IA', sub: 'De 5–15 min a < 1 min · Bot de guardia en 1° nivel y aviso por privado', kpi: '< 1 min · 24/7', match: /soporte|bot|minuto|guardia/i },
+    { phase: '03 · 2026', icon: '💻', color: '#ffb020', title: 'Equipos en Toda la Planta', sub: 'Relevamiento sector por sector y recambio', kpi: 'Planta Optimizada', match: /equipo|planta|computadora|relevamiento/i },
+    { phase: '04 · 2026', icon: '🧩', color: '#b070ff', title: 'Sistema Propio de Sistemas', sub: 'Guardias, campañas, precios, objetivos, DB y compras', kpi: 'Gestión Centralizada', match: /sistema propio|campaña|compra|precio/i },
+    { phase: '05 · 2026', icon: '📋', color: '#ff4d4d', title: 'Inventario Total de Fábrica', sub: 'Planta y oficinas: relevamiento de cada PC y componentes', kpi: '100% Inventariado', match: /inventario|componente|fábrica|fabrica/i },
   ];
+
+  const openMilestoneSlide = (hito, idx) => {
+    if (!onGo) return;
+    const foundIdx = slides.findIndex((s) => hito.match.test(`${s.title || ''} ${s.tagline || ''} ${s.desc || ''}`));
+    const targetTaskIdx = foundIdx !== -1 ? foundIdx : Math.min(idx, Math.max(0, slides.length - 1));
+    onGo(3 + targetTaskIdx);
+  };
 
   return (
     <section className="slide milestones-slide milestones-projector">
@@ -811,10 +818,12 @@ export function AnalystMilestones() {
           <motion.article
             key={idx}
             className="milestone-card milestone-card-clean"
-            style={{ '--c': h.color }}
+            style={{ '--c': h.color, cursor: 'pointer' }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.08 + idx * 0.07 }}
+            onClick={() => openMilestoneSlide(h, idx)}
+            title={`Clic para ver detalle de ${h.title}`}
           >
             <div className="milestone-clean-top">
               <span className="milestone-clean-icon">{h.icon}</span>

@@ -34,5 +34,21 @@
     "impactText": "Mejora visual y operativa. Comenzando con la estandarización de enlaces y equipos.",
     "impactLabel": "IMPACTO & RESULTADOS",
     "impactMetric": "+100%"
+  },
+  {
+    "id": "analyst-soporte",
+    "desc": "Transformamos la atención a sucursales, planta y oficinas incorporando un Bot de Guardia con IA que resuelve consultas en 1° nivel y avisa por privado ante incidentes críticos. Pasamos de tiempos de respuesta de 5 a 15 minutos a responder siempre en menos de 1 minuto.",
+    "year": "2025 – 2026",
+    "badge": "Bot de Guardia IA · 24/7",
+    "color": "#3dd6a5",
+    "emoji": "🤖",
+    "title": "Soporte Ágil + Bot de Guardia IA",
+    "images": [],
+    "tagline": "De 5–15 minutos a menos de 1 minuto de respuesta",
+    "category": "SOPORTE A LOCALES & IA",
+    "impactSub": "Antes: 5 a 15 minutos",
+    "impactText": "Atención inmediata 24/7 en locales y planta con resolución en 1° nivel y escalamiento automático por privado.",
+    "impactLabel": "TIEMPO DE RESPUESTA",
+    "impactMetric": "< 1 min"
   }
 ]

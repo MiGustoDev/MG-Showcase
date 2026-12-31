@@ -705,11 +705,7 @@ export const images = {
   sorteoboca: Array.from({ length: 3 }, (_, i) => `/shots/SorteoBoca/Screenshot_${i + 1}.png`),
   mapapublicidad: ['/shots/MapaPublicidad/Screenshot_1.jpg'],
   procesogerencial: ['/shots/ProcesoGerencial/Screenshot_1.png'],
-  day: [
-    '/shots/MiGustoDay/og-image.png',
-    '/shots/MiGustoDay/ticketMockup.png',
-    '/shots/MiGustoDay/ValidacionDemo.png',
-  ],
+  day: ['/shots/MiGustoDay/Screenshot_1.jpg'],
 
   // Proyectos preexistentes con ajustes de orden especificados por el usuario:
   // En MG Orbital la foto principal debe ser la segunda (donde aparece la botonera)
